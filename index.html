@@ -29,7 +29,8 @@
 /* Mobile first: die Regeln unten sind das Handy, größere Layouts kommen über min-width dazu (600, 960).
    Die Seite ist dunkel (Sebastian, 08.11.2026), die App bleibt hell: Die nachgezeichneten App-Ansichten bekommen
    deshalb über .light wieder die hellen Farben aus der App (lib/core/theme.dart). Pastell nur als kleiner Akzent.
-   Die App-Ansichten sind nachgezeichnet (HTML/CSS) und animiert, keine Screenshots: Sie bleiben scharf und
+   Das Startbild zeigt den Tischplan in Apples offiziellem iPad-Rahmen (fertige Bilder aus tool/website-hero, Sebastian
+   16.12.2026: „Nimm original“). Die übrigen App-Ansichten sind nachgezeichnet (HTML/CSS) und animiert, ohne Geräterahmen: Sie bleiben scharf und
    hängen nicht am Zwischenstand der App. Inhalte sind Beispiele. Figuren (img/ill) kommen aus assets/icons
    und liegen nie über einer App-Ansicht. Essensfotos (img/food) sind echte Fotos von LU-BU, Nürnberg (dem ersten
    Restaurant mit Tablevo, Nutzung freigegeben 09.11.2026): gedimmt im Hintergrund und als Bildraster bei der Karte,
@@ -45,7 +46,7 @@
 }
 *{box-sizing:border-box}
 /* App-Ansichten: helle Farben wie in der App */
-.light,.ipad .screen,.w,.pdf,.mail{--bg:#fff;--surface:#F6F5F2;--surface2:#EDEBE6;--line:#E6E3DD;--text:#151515;--muted:#6B675F;color:var(--text)}
+.light,.w,.pdf,.mail{--bg:#fff;--surface:#F6F5F2;--surface2:#EDEBE6;--line:#E6E3DD;--text:#151515;--muted:#6B675F;color:var(--text)}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
@@ -125,58 +126,14 @@ section{padding:80px 0}
 .devices{font-size:14px;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:8px}
 .devices svg{width:18px;height:18px;flex:none}
 
-/* iPad-Rahmen: Bildschirm 1180 × 820, wird per --s auf die Breite skaliert. */
-.ipad{position:relative;z-index:1;width:100%;padding:clamp(8px,1.4vw,16px);border-radius:clamp(22px,3vw,40px);background:#1A1917;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 2px #34322F}
-.ipad .screen{position:relative;aspect-ratio:1180/820;border-radius:clamp(14px,1.8vw,26px);overflow:hidden;background:#fff}
-.ipad .ui{position:absolute;left:0;top:0;width:1180px;height:820px;transform-origin:0 0;transform:scale(var(--s,.3))}
+/* Startbild: Apples iPad-Rahmen mit dem Tischplan als fertiges Bild (Quelle: tool/website-hero). Die Zustände
+   werden nur innerhalb des Geräts überblendet; das Gerät selbst bleibt ruhig (kein Schatten, Kippen, Einflug). */
+.ipad{position:relative;z-index:1;width:100%;aspect-ratio:1400/1015}
+.ipad img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease}
+.ipad img.on{opacity:1}
 .hero-visual{position:relative}
 
-/* ---------- Nachgebaute App: Tischplan (Hero) ---------- */
-.ui{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);display:flex;background:#fff}
-.ui .rail{width:92px;flex:none;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:28px}
-.ui .ri{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
-.ui .ri i{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
-.ui .ri svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ui .ri.on{color:var(--text)}.ui .ri.on i{background:var(--mint);color:var(--mint-ink)}
-.ui .main{flex:1;padding:26px 30px 24px;display:flex;flex-direction:column;min-width:0}
-.ui .top{display:flex;align-items:flex-start;justify-content:space-between}
-.ui .top .d{font-size:36px;letter-spacing:-.02em;line-height:1.05}
-.ui .top p{color:var(--muted);font-size:15px;margin-top:6px}
-.ui .acts{display:flex;gap:10px}
-.ui .acts span{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;justify-content:center}
-.ui .acts span.k{background:var(--text);box-shadow:none;color:#fff;font-size:28px;font-weight:300}
-.ui .cols{display:flex;gap:22px;margin-top:22px;flex:1;min-height:0}
-.ui .side{width:290px;flex:none;display:flex;flex-direction:column;gap:12px}
-.ui .alarm{background:var(--butter);color:var(--butter-ink);border-radius:18px;padding:13px 16px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 2px var(--butter-ink);display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden;max-height:90px;transition:max-height .5s var(--ease),opacity .4s ease,padding .5s var(--ease),margin .5s var(--ease)}
-.ui .alarm button{all:unset;background:#fff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;white-space:nowrap;position:relative}
-.ui .gone{max-height:0!important;opacity:0;padding-top:0!important;padding-bottom:0!important;margin-top:-12px}
-.ui .card{background:var(--surface);border-radius:20px;padding:16px 18px}
-.ui .card .d{font-size:18px}
-.ui .card small{color:var(--muted);font-size:13px}
-.ui .nx{display:flex;justify-content:space-between;font-size:15px;margin-top:9px}
-.ui .nx b{font-weight:700}
-.ui .res{background:var(--surface);border-radius:20px;padding:16px 18px;overflow:hidden;max-height:200px;transition:max-height .55s var(--ease),opacity .4s ease,padding .55s var(--ease),transform .55s var(--ease)}
-.ui .res .d{font-size:19px}
-.ui .res small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.ui .res small em{font-style:normal;color:var(--butter-ink);font-weight:700}
-.ui .res button{all:unset;display:block;box-sizing:border-box;width:100%;text-align:center;margin-top:12px;padding:12px;border-radius:14px;background:var(--text);color:#fff;font-weight:700;position:relative}
-.ui .res.out{transform:translateX(-110%);opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-12px}
-.ui .floor{position:relative;flex:1;background:var(--surface);border-radius:24px}
-.ui .lbl{position:absolute;font-size:12px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:4px 10px}
-.ui .t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;font-weight:700;font-size:13px;transition:background .5s ease,color .5s ease,box-shadow .5s ease,transform .3s var(--ease)}
-.ui .t .n{font:800 30px/1 "Jakarta",sans-serif}
-.ui .t.round{border-radius:50%}
-.ui .t.free{background:var(--mint);color:var(--mint-ink)}
-.ui .t.occ{background:var(--blush);color:var(--blush-ink)}
-.ui .t.alarm{background:var(--butter);color:var(--butter-ink);box-shadow:inset 0 0 0 2.5px var(--butter-ink);animation:breathe 1.6s ease-in-out infinite}
-.ui .t.clean{background:var(--lavender);color:var(--lavender-ink)}
-.ui .t.pop{transform:scale(1.08)}
 @keyframes breathe{50%{transform:scale(1.04)}}
-.ui .legend{display:flex;gap:8px;margin-top:14px;font-size:13px;font-weight:700}
-.ui .legend span{padding:5px 11px;border-radius:999px}
-.ui .toast{position:absolute;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--text);color:#fff;border-radius:16px;padding:13px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;transition:transform .5s var(--ease);white-space:nowrap}
-.ui .toast.on{transform:translate(-50%,0)}
-.ui .toast i{width:22px;height:22px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
 /* Tipp-Kreis: zeigt, wo „getippt“ wird */
 .tap:after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(21,21,21,.22);animation:tap .7s var(--ease) forwards;pointer-events:none}
 @keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -430,57 +387,12 @@ footer a:hover{color:var(--text)}
       </div>
       <p class="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M10 21h4"/></svg><span data-en="Best on iPad. Also runs on iPhone. The app is in German for now.">Am besten auf dem iPad. Läuft auch auf dem iPhone.</span></p>
     </div>
-    <div class="hero-visual rv d2">
-      <div class="ipad" role="img" aria-label="Tablevo auf dem iPad: Tischplan, in dem eine Reservierung mit einem Klick an Tisch 1 gesetzt wird und Hinweise verschwinden, sobald sie erledigt sind" data-en-label="Tablevo on the iPad: a floor plan where one tap seats a reservation at table 1 and alerts disappear once they are handled">
-        <div class="screen"><div class="ui" id="floor" aria-hidden="true">
-          <div class="rail">
-            <div class="ri on"><i><svg viewBox="0 0 24 24"><path d="M4 9h16M6 9v9M18 9v9M8 13h8"/></svg></i>Tische</div>
-            <div class="ri"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 14h4"/></svg></i>Lager</div>
-            <div class="ri"><i><svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></i>Einkauf</div>
-            <div class="ri"><i><svg viewBox="0 0 24 24"><path d="M4 6c3-1 5-1 8 1 3-2 5-2 8-1v12c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 7v12"/></svg></i>Karte</div>
-            <div class="ri"><i><svg viewBox="0 0 24 24"><path d="M6 19V11M12 19V6M18 19v-5"/></svg></i>Zahlen</div>
-          </div>
-          <div class="main">
-            <div class="top">
-              <div><div class="d">Tische</div><p><span id="f-occ">5</span> von 12 belegt · <span id="f-res">6</span> Reservierungen heute offen</p></div>
-              <div class="acts"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="k">+</span></div>
-            </div>
-            <div class="cols">
-              <div class="side">
-                <div class="alarm" id="a5">Tisch 5: seit 7 Min niemand da<button id="b5">✓ Service war da</button></div>
-                <div class="alarm" id="a4">Tisch 4: Noch da? <span style="font-weight:600">1:52 h</span><button id="b4">Gäste weg</button></div>
-                <div class="res" id="r1"><div class="row" style="display:flex;justify-content:space-between"><span class="d">Yilmaz</span><span style="font-size:13px;color:var(--muted)">···</span></div><small>19:30 · 2 Pers. · Telefon · <em>5 Min zu spät</em></small><button id="br1">An Tisch 1</button></div>
-                <div class="card"><div class="d">Als Nächstes frei</div><small>Geschätzt aus der üblichen Sitzdauer</small>
-                  <div class="nx"><b>Tisch 8</b><span>in etwa 30 Min</span></div>
-                  <div class="nx"><b>Tisch 2</b><span>in etwa 55 Min</span></div>
-                  <div class="nx"><b>Bar 1</b><span>in etwa 1:15 h</span></div>
-                </div>
-              </div>
-              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-                <div class="floor">
-                  <span class="lbl" style="left:90px;top:16px">Fenster</span>
-                  <span class="lbl" style="right:60px;top:16px">Bar</span>
-                  <span class="lbl" style="left:250px;bottom:14px">Küche</span>
-                  <span class="lbl" style="left:12px;top:262px">Eingang</span>
-                  <div class="t free" id="t1" style="left:84px;top:60px;width:104px;height:96px"><span class="n">1</span><span class="s">Frei</span></div>
-                  <div class="t occ" id="t2" style="left:204px;top:60px;width:104px;height:96px"><span class="n">2</span><span class="s" data-min="38">38 Min</span></div>
-                  <div class="t free" id="t3" style="left:324px;top:60px;width:104px;height:96px"><span class="n">3</span><span class="s">Frei</span></div>
-                  <div class="t occ" id="tb1" style="right:122px;top:60px;width:92px;height:96px"><span class="n">Bar 1</span><span class="s" data-min="15">15 Min</span></div>
-                  <div class="t free" style="right:22px;top:60px;width:92px;height:96px"><span class="n">Bar 2</span><span class="s">Frei</span></div>
-                  <div class="t alarm" id="t4" style="left:104px;top:222px;width:110px;height:104px"><span class="n">4</span><span class="s">Noch da?</span></div>
-                  <div class="t alarm" id="t5" style="left:230px;top:222px;width:110px;height:104px"><span class="n">5</span><span class="s">Niemand da</span></div>
-                  <div class="t free" style="left:356px;top:222px;width:110px;height:104px"><span class="n">6</span><span class="s">Frei</span></div>
-                  <div class="t free" style="left:482px;top:222px;width:110px;height:104px"><span class="n">7</span><span class="s">Frei</span></div>
-                  <div class="t occ" id="t8" style="left:104px;top:392px;width:176px;height:100px"><span class="n">8</span><span class="s" data-min="64">1:04 h</span></div>
-                  <div class="t free" style="left:298px;top:392px;width:130px;height:100px"><span class="n">9</span><span class="s">Frei</span></div>
-                  <div class="t free round" style="left:470px;top:370px;width:140px;height:140px"><span class="n">10</span><span class="s">Frei</span></div>
-                </div>
-                <div class="legend"><span style="background:var(--mint);color:var(--mint-ink)">Frei</span><span style="background:var(--blush);color:var(--blush-ink)">Besetzt</span><span style="background:var(--butter);color:var(--butter-ink)">Noch da?</span><span style="background:var(--lavender);color:var(--lavender-ink)">Reinigen</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="toast" id="toast"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#0D5A35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span id="toast-t">Yilmaz sitzt an Tisch 1</span></div>
-        </div></div>
+    <div class="hero-visual">
+      <div class="ipad" data-demo="floor" role="img" aria-label="Tablevo auf dem iPad: Tischplan, in dem eine Reservierung mit einem Klick an Tisch 1 gesetzt wird und Hinweise verschwinden, sobald sie erledigt sind" data-en-label="Tablevo on the iPad: a floor plan where one tap seats a reservation at table 1 and alerts disappear once they are handled">
+        <img class="on" src="img/hero/ipad-0-1400.webp" srcset="img/hero/ipad-0-800.webp 800w, img/hero/ipad-0-1400.webp 1400w" sizes="(min-width:960px) 680px, 92vw" width="1400" height="1015" alt="" fetchpriority="high">
+        <img src="img/hero/ipad-1-1400.webp" srcset="img/hero/ipad-1-800.webp 800w, img/hero/ipad-1-1400.webp 1400w" sizes="(min-width:960px) 680px, 92vw" width="1400" height="1015" alt="" fetchpriority="low" decoding="async">
+        <img src="img/hero/ipad-2-1400.webp" srcset="img/hero/ipad-2-800.webp 800w, img/hero/ipad-2-1400.webp 1400w" sizes="(min-width:960px) 680px, 92vw" width="1400" height="1015" alt="" fetchpriority="low" decoding="async">
+        <img src="img/hero/ipad-3-1400.webp" srcset="img/hero/ipad-3-800.webp 800w, img/hero/ipad-3-1400.webp 1400w" sizes="(min-width:960px) 680px, 92vw" width="1400" height="1015" alt="" fetchpriority="low" decoding="async">
       </div>
     </div>
   </div>
@@ -728,7 +640,7 @@ footer a:hover{color:var(--text)}
     <span>© 2026 TORCHTECHNOLOGY LTD</span>
     <nav aria-label="Rechtliches" data-en-label="Legal"><a href="imprint.html" data-en-href="imprint.html#en" data-en="Legal notice">Impressum</a><a href="privacy.html" data-en-href="privacy.html#en" data-en="Privacy">Datenschutz</a><a href="terms.html" data-en-href="terms.html#en" data-en="Terms">Nutzungsbedingungen</a><a href="support.html" data-en-href="support.html#en">Support</a></nav>
     <div class="lang up"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache: Deutsch" data-en-label="Language: English"><span data-en="EN">DE</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul hidden><li><a href="?lang=de" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li></ul></div>
-    <span class="fine" data-en="App views redrawn, with sample content. Food photos: LU-BU, Nuremberg, with kind permission.">App-Ansichten nachgezeichnet, mit Beispielinhalten. Essensfotos: LU-BU, Nürnberg, mit freundlicher Genehmigung.</span>
+    <span class="fine" data-en="App views redrawn, with sample content. Food photos: LU-BU, Nuremberg, with kind permission. iPad is a trademark of Apple Inc., registered in the U.S. and other countries and regions.">App-Ansichten nachgezeichnet, mit Beispielinhalten. Essensfotos: LU-BU, Nürnberg, mit freundlicher Genehmigung. iPad ist eine Marke der Apple Inc., eingetragen in den USA und weiteren Ländern und Regionen.</span>
   </div>
 </footer>
 
@@ -786,10 +698,6 @@ addEventListener('scroll',update,{passive:true});update();
 const ioRv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioRv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>ioRv.observe(el));
 
-// iPad-Bildschirm auf die Breite skalieren
-const fit=()=>$$('.ipad .screen').forEach(s=>s.firstElementChild.style.setProperty('--s',s.clientWidth/1180));
-new ResizeObserver(fit).observe($('.ipad .screen'));fit();
-
 // Laufende Timer (im Zeitraffer: alle 4 s eine Minute)
 const fmt=m=>m<60?m+' Min':Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' h';
 if(!still)setInterval(()=>$$('[data-min]').forEach(el=>{const m=+el.dataset.min+1;el.dataset.min=m;el.textContent=fmt(m)}),4000);
@@ -801,23 +709,15 @@ const running=new Set();
 async function start(el){if(running.has(el)||still)return;running.add(el);const f=demos[el.dataset.demo];
   while(visible.get(el)){await f(el)}running.delete(el)}
 
-const setT=(id,cls,txt)=>{const t=$(id);t.className='t '+cls+(t.classList.contains('round')?' round':'');t.querySelector('.s').textContent=txt;t.querySelector('.s').removeAttribute('data-min');t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),300)};
 const demos={
-  async floor(){
-    const toast=$('#toast'),say=async t=>{$('#toast-t').textContent=t;toast.classList.add('on');await wait(1700);toast.classList.remove('on')};
-    await wait(1600);
-    await tap($('#br1'));$('#r1').classList.add('out');setT('#t1','occ','0 Min');$('#f-occ').textContent='6';$('#f-res').textContent='5';await say('Yilmaz sitzt an Tisch 1');
-    await wait(900);
-    await tap($('#b5'));$('#a5').classList.add('gone');setT('#t5','occ','8 Min');await say('Tisch 5: Service war da');
-    await wait(900);
-    await tap($('#b4'));$('#a4').classList.add('gone');setT('#t4','clean','Reinigen');$('#f-occ').textContent='5';
-    await wait(2200);
-    setT('#t4','free','Frei');await say('Tisch 4 ist wieder frei');
-    await wait(2600);
-    // zurück auf Anfang
-    $('#r1').classList.remove('out');$('#a5').classList.remove('gone');$('#a4').classList.remove('gone');
-    setT('#t1','free','Frei');setT('#t4','alarm','Noch da?');setT('#t5','alarm','Niemand da');$('#f-occ').textContent='5';$('#f-res').textContent='6';
-    await wait(1200);
+  async floor(el){
+    // Zustände: Anfang, Gast platziert, Tisch 5 erledigt, Tisch 4 wieder frei. Das nächste Bild blendet über dem
+    // aktuellen ein, erst danach verschwindet das alte; so bleibt der Rahmen immer voll sichtbar.
+    const im=[...el.querySelectorAll('img')],cur=Math.max(0,im.findIndex(x=>x.classList.contains('on')));
+    await wait([3000,2600,2600,3400][cur]);if(!visible.get(el))return;
+    const nx=im[(cur+1)%im.length];
+    im.forEach(x=>x.style.zIndex=x===im[cur]?1:0);nx.style.zIndex=2;nx.classList.add('on');
+    await wait(750);im[cur].classList.remove('on');
   },
   async book(el){
     const n=$('#bk-n'),t=$('#bk-t'),d=$('#bk-done');
@@ -867,7 +767,6 @@ const demos={
     await wait(3600);
   }
 };
-$('#floor').dataset.demo='floor';ioDemo.observe($('#floor'));
 $$('[data-demo]').forEach(el=>ioDemo.observe(el));
 // Ohne Bewegung: Endzustände zeigen
 if(still){$('#bk-n').textContent='4';$('#bk-t').classList.add('on');$$('.pdf .ln').forEach(l=>l.classList.add('on'));$('#pdf-mail').classList.add('on');
