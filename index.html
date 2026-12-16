@@ -1,16 +1,27 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-launch="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A0908">
 <title>Tablevo – Reservierung, Tischplan und Lager für Restaurants</title>
 <meta name="description" content="Eigener Buchungslink statt Reservierungsportal, Tische live im Blick und das Lager ohne Zettel. Für iPad und iPhone, bald im App Store.">
+<link rel="canonical" href="https://tablevo.torchtechnology.de/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tablevo.torchtechnology.de/">
 <meta property="og:title" content="Tablevo – Weniger tippen. Mehr Gäste.">
 <meta property="og:description" content="Reservierungen, Tischplan und Lager in einer App. Für iPad und iPhone, bald im App Store.">
-<meta property="og:image" content="https://tablevo.torchtechnology.de/img/apple-touch-icon.png">
+<meta property="og:image" content="https://tablevo.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tablevo: Tischplan der App, daneben „Weniger tippen. Mehr Gäste.“">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Tablevo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Smart App Banner: zum Store-Start einkommentieren (siehe docs/WEBSITE.md, „Store-Start“).
+<meta name="apple-itunes-app" content="app-id=6832227264">
+-->
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,6 +90,25 @@ section{padding:80px 0}
 .nav .tag-soon{display:none;margin-left:auto;font-size:13px;font-weight:700;color:var(--mint-ink);background:var(--mint);padding:7px 12px;border-radius:999px}
 .nav .btn{margin-left:auto;min-height:40px;padding:0 16px;border-radius:12px;font-size:15px}
 
+/* Start-Schalter: <html data-launch="soon|live">. „soon“ zeigt „Bald im App Store“, „live“ das offizielle
+   Apple-Abzeichen, den QR-Code (Desktop) und das Abzeichen in der Leiste unten. Umschalten: docs/WEBSITE.md. */
+[data-launch="soon"] .live-only,[data-launch="live"] .soon-only{display:none!important}
+.badge{display:inline-flex;border-radius:10px}
+.badge img{height:52px;width:auto}
+.qr{display:none}
+/* Sprachwahl: zeigt die aktuelle Sprache, Menü mit beiden Sprachen (ohne Skript: Links mit ?lang=) */
+.lang{position:relative}
+.lang>button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.lang>button svg{width:12px;height:12px}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:150px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
+.lang ul[hidden]{display:none}
+.lang.up ul{top:auto;bottom:calc(100% + 6px)}
+.lang li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px}
+.lang li a:hover{background:var(--surface2)}
+.lang li a[aria-current="true"]:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.nav .lang{margin-left:auto}
+.nav .lang+.btn{margin-left:0}
+
 /* Hero */
 .hero{position:relative;isolation:isolate;padding:calc(var(--bar) + 28px + env(safe-area-inset-top)) 0 24px;overflow:hidden}
 /* gedimmtes Foto hinter dem ganzen Einstieg, läuft oben und unten ins Schwarze aus */
@@ -89,8 +119,7 @@ section{padding:80px 0}
 .hero-grid{display:grid;gap:40px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700}
 .pill.mint{background:var(--mint);color:var(--mint-ink)}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.3}}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
 .hero .pill{margin-bottom:22px}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
 .devices{font-size:14px;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:8px}
@@ -304,9 +333,12 @@ section{padding:80px 0}
 .end .icon{width:96px;height:96px;border-radius:24px;margin:0 auto 26px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 
-footer{border-top:1px solid var(--line);padding:28px 0 calc(104px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-footer nav{display:flex;gap:20px}
+footer{border-top:1px solid var(--line);padding:20px 0 calc(104px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}
+footer nav a{display:inline-block;padding:12px 0}
+footer .lang>button{color:var(--muted)}
+footer .fine{flex-basis:100%;font-size:12px;padding-top:8px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--text)}
 
@@ -317,6 +349,7 @@ footer a:hover{color:var(--text)}
 .getbar div{flex:1;min-width:0;font-size:13px;line-height:1.25;color:var(--muted)}
 .getbar b{display:block;font:800 15px/1.2 "Jakarta",sans-serif;color:var(--text)}
 .getbar .btn{min-height:44px;padding:0 16px;border-radius:12px;font-size:15px}
+.getbar .badge img{height:44px}
 
 @media (min-width:600px){
   section{padding:104px 0}
@@ -327,10 +360,13 @@ footer a:hover{color:var(--text)}
 @media (min-width:960px){
   .links{display:flex}
   .nav .tag-soon{display:inline-block}
-  .nav .tag-soon+.btn{margin-left:8px}
+  [data-launch="soon"] .nav .tag-soon+.lang{margin-left:8px}
+  .qr{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35;color:var(--muted)}
+  .qr img{width:72px;height:72px;padding:6px;border-radius:12px;background:#F5F3EF}
   .getbar{display:none}
   footer{padding-bottom:28px}
   footer nav{margin-left:auto}
+  footer .lang ul{left:auto;right:0}
   .hero{padding-top:calc(var(--bar) + 56px)}
   .hero-grid{grid-template-columns:.8fr 1.2fr;gap:48px}
   .feat{grid-template-columns:1fr 1fr;gap:64px;padding:64px 0}
@@ -363,14 +399,15 @@ footer a:hover{color:var(--text)}
 
 <header class="nav" id="nav">
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Tablevo, zum Anfang"><img src="img/icon-96.png" alt="" width="34" height="34"><span class="word">tablevo</span></a>
+    <a class="logo" href="#top" aria-label="Tablevo, zum Anfang" data-en-label="Tablevo, back to top"><img src="img/icon-96.png" alt="" width="34" height="34"><span class="word">tablevo</span></a>
     <ul class="links">
-      <li><a href="#funktionen">Funktionen</a></li>
-      <li><a href="#pakete">Pakete</a></li>
-      <li><a href="#gaeste">Für Gäste</a></li>
+      <li><a href="#funktionen" data-en="Features">Funktionen</a></li>
+      <li><a href="#pakete" data-en="Packages">Pakete</a></li>
+      <li><a href="#gaeste" data-en="For guests">Für Gäste</a></li>
     </ul>
-    <span class="tag-soon">Bald im App Store</span>
-    <a class="btn" href="#kontakt">Testen</a>
+    <span class="tag-soon soon-only" data-en="Coming soon to the App Store">Bald im App Store</span>
+    <div class="lang"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache: Deutsch" data-en-label="Language: English"><span data-en="EN">DE</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul hidden><li><a href="?lang=de" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li></ul></div>
+    <a class="btn" href="#kontakt" data-en="Try it">Testen</a>
   </div>
 </header>
 
@@ -380,20 +417,21 @@ footer a:hover{color:var(--text)}
   <div class="hero-bg" aria-hidden="true"><img src="img/food/lubu-tisch-1200.webp" srcset="img/food/lubu-tisch-1200.webp 1200w, img/food/lubu-tisch-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1066" fetchpriority="low"></div>
   <div class="wrap hero-grid">
     <div class="rv">
-      <span class="pill mint"><span class="dot"></span>Pilotphase in Nürnberg</span>
-      <h1>Weniger tippen.<br>Mehr Gäste.</h1>
-      <p class="lead">Reservierungen, Tischplan und Lager in einer App. Gebaut für den Service, nicht fürs Büro.</p>
+      <span class="pill mint"><span class="dot"></span><span data-en="Pilot phase in Nuremberg">Pilotphase in Nürnberg</span></span>
+      <h1 data-en="Less typing.<br>More guests.">Weniger tippen.<br>Mehr Gäste.</h1>
+      <p class="lead" data-en="Reservations, floor plan and stock in one app. Built for service, not for the back office.">Reservierungen, Tischplan und Lager in einer App. Gebaut für den Service, nicht fürs Büro.</p>
       <div class="ctas" id="hero-ctas">
-        <a class="btn" href="#kontakt">Pilotrestaurant werden</a>
-        <span class="soon" aria-label="Bald im App Store">
+        <a class="btn" href="#kontakt" data-en="Become a pilot restaurant">Pilotrestaurant werden</a>
+        <span class="soon soon-only" aria-label="Bald im App Store" data-en-label="Coming soon to the App Store">
           <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#D3F4E1"/><path class="hand" d="M13 13V7.5" stroke="#0D5A35" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13l3.5 2" stroke="#0D5A35" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <span><small>Bald im</small><b>App Store</b></span>
+          <span aria-hidden="true"><small data-en="Coming soon to the">Bald im</small><b>App Store</b></span>
         </span>
+        <a class="badge live-only" href="https://apps.apple.com/app/id6832227264"><img src="img/badges/app-store-de.svg" data-en-src="img/badges/app-store-en.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="156" height="52"></a>
       </div>
-      <p class="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M10 21h4"/></svg>Am besten auf dem iPad. Läuft auch auf dem iPhone.</p>
+      <p class="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M10 21h4"/></svg><span data-en="Best on iPad. Also runs on iPhone. The app is in German for now.">Am besten auf dem iPad. Läuft auch auf dem iPhone.</span></p>
     </div>
     <div class="hero-visual rv d2">
-      <div class="ipad" role="img" aria-label="Tablevo auf dem iPad: Tischplan, in dem eine Reservierung mit einem Klick an Tisch 1 gesetzt wird und Hinweise verschwinden, sobald sie erledigt sind">
+      <div class="ipad" role="img" aria-label="Tablevo auf dem iPad: Tischplan, in dem eine Reservierung mit einem Klick an Tisch 1 gesetzt wird und Hinweise verschwinden, sobald sie erledigt sind" data-en-label="Tablevo on the iPad: a floor plan where one tap seats a reservation at table 1 and alerts disappear once they are handled">
         <div class="screen"><div class="ui" id="floor" aria-hidden="true">
           <div class="rail">
             <div class="ri on"><i><svg viewBox="0 0 24 24"><path d="M4 9h16M6 9v9M18 9v9M8 13h8"/></svg></i>Tische</div>
@@ -447,23 +485,23 @@ footer a:hover{color:var(--text)}
     </div>
   </div>
   <div class="wrap stats">
-    <div class="rv"><div class="num">1 Klick</div><p>und der Gast ist platziert</p></div>
-    <div class="rv d1"><div class="num">1 App</div><p>statt Portal, Zettel und Excel-Liste</p></div>
-    <div class="rv d2"><div class="num">1 Mail</div><p>pro Woche mit allem, was fehlt</p></div>
+    <div class="rv"><div class="num" data-en="1 tap">1 Klick</div><p data-en="and the guest is seated">und der Gast ist platziert</p></div>
+    <div class="rv d1"><div class="num" data-en="1 app">1 App</div><p data-en="instead of a booking portal, notes and spreadsheets">statt Portal, Zettel und Excel-Liste</p></div>
+    <div class="rv d2"><div class="num" data-en="1 e-mail">1 Mail</div><p data-en="a week with everything you are short of">pro Woche mit allem, was fehlt</p></div>
   </div>
 </section>
 
 <section id="funktionen" style="padding-top:48px">
   <div class="wrap">
-    <p class="kicker rv">Funktionen</p>
-    <h2 class="rv">Alles, was im Service zählt.</h2>
+    <p class="kicker rv" data-en="Features">Funktionen</p>
+    <h2 class="rv" data-en="Everything that counts during service.">Alles, was im Service zählt.</h2>
 
     <div class="feat">
       <div class="rv">
-        <span class="tag peach">Reservierung</span>
-        <h3>Euer eigener Buchungslink.</h3>
-        <p class="lead">Gäste reservieren direkt bei euch, ohne Portal dazwischen. Die Buchung steht sofort im Tischplan.</p>
-        <ul class="checks"><li>Link für eure Webseite, Google und Instagram</li><li>Bestätigung per Mail an den Gast, ganz automatisch</li><li>Bitte um Bewertung kurz nach dem Besuch</li></ul>
+        <span class="tag peach" data-en="Reservations">Reservierung</span>
+        <h3 data-en="Your own booking link.">Euer eigener Buchungslink.</h3>
+        <p class="lead" data-en="Guests book directly with you, no portal in between. The booking shows up in the floor plan right away.">Gäste reservieren direkt bei euch, ohne Portal dazwischen. Die Buchung steht sofort im Tischplan.</p>
+        <ul class="checks"><li data-en="A link for your website, Google and Instagram">Link für eure Webseite, Google und Instagram</li><li data-en="A confirmation e-mail to the guest, fully automatic">Bestätigung per Mail an den Gast, ganz automatisch</li><li data-en="A review request shortly after the visit">Bitte um Bewertung kurz nach dem Besuch</li></ul>
       </div>
       <div class="stagebox peach photo rv d1" data-demo="book">
         <img class="bg" src="img/food/lubu-rolls.webp" alt="" loading="lazy" style="object-position:50% 55%">
@@ -483,10 +521,10 @@ footer a:hover{color:var(--text)}
 
     <div class="feat flip">
       <div class="rv">
-        <span class="tag mint">Tische live</span>
-        <h3>Kein Tisch bleibt aus Versehen „besetzt“.</h3>
-        <p class="lead">Jeder im Team sieht auf einen Blick, was los ist, auch ohne festen Platzierer am Eingang.</p>
-        <ul class="checks"><li>Timer an jedem Tisch, Farbe und Text zusammen</li><li>Hinweis, wenn Gäste sitzen und noch niemand da war</li><li>Hinweis, wenn ein Tisch frei, aber nicht abgeräumt ist</li></ul>
+        <span class="tag mint" data-en="Live tables">Tische live</span>
+        <h3 data-en="No table stays “occupied” by mistake.">Kein Tisch bleibt aus Versehen „besetzt“.</h3>
+        <p class="lead" data-en="Everyone on the team sees at a glance what is going on, even without a host at the door.">Jeder im Team sieht auf einen Blick, was los ist, auch ohne festen Platzierer am Eingang.</p>
+        <ul class="checks"><li data-en="A timer on every table, colour and text together">Timer an jedem Tisch, Farbe und Text zusammen</li><li data-en="An alert when guests are seated and nobody has been over yet">Hinweis, wenn Gäste sitzen und noch niemand da war</li><li data-en="An alert when a table is free but not cleared">Hinweis, wenn ein Tisch frei, aber nicht abgeräumt ist</li></ul>
       </div>
       <div class="stagebox mint photo rv d1" data-demo="tiles">
         <img class="bg" src="img/food/lubu-curry.webp" alt="" loading="lazy" style="object-position:50% 45%">
@@ -506,10 +544,10 @@ footer a:hover{color:var(--text)}
 
     <div class="feat">
       <div class="rv">
-        <span class="tag lavender">Lager</span>
-        <h3>Inventur ohne Zettel.</h3>
-        <p class="lead">Getrennt nach Bereichen wie Bar und Küche. Zählen, eintippen, weiter. Was knapp wird, seht ihr sofort.</p>
-        <ul class="checks"><li>Große Zahlen, Ziffernfeld, ein Artikel nach dem anderen</li><li>„Läuft bald ab“ und „Nachbestellen“ auf einen Blick</li><li>Mehrere Lieferanten, eine Einkaufsliste</li></ul>
+        <span class="tag lavender" data-en="Stock">Lager</span>
+        <h3 data-en="Stock counts without paper.">Inventur ohne Zettel.</h3>
+        <p class="lead" data-en="Split by areas such as bar and kitchen. Count, enter, next. You see right away what is running low.">Getrennt nach Bereichen wie Bar und Küche. Zählen, eintippen, weiter. Was knapp wird, seht ihr sofort.</p>
+        <ul class="checks"><li data-en="Big numbers, a keypad, one item at a time">Große Zahlen, Ziffernfeld, ein Artikel nach dem anderen</li><li data-en="“Expires soon” and “Reorder” at a glance">„Läuft bald ab“ und „Nachbestellen“ auf einen Blick</li><li data-en="Several suppliers, one shopping list">Mehrere Lieferanten, eine Einkaufsliste</li></ul>
       </div>
       <div class="stagebox lavender photo rv d1" data-demo="count">
         <img class="bg" src="img/food/lubu-noritaco.webp" alt="" loading="lazy" style="object-position:50% 50%">
@@ -525,10 +563,10 @@ footer a:hover{color:var(--text)}
 
     <div class="feat flip">
       <div class="rv">
-        <span class="tag butter">Fehlliste</span>
-        <h3>Jede Woche, was fehlt. Als PDF.</h3>
-        <p class="lead">Tag und Uhrzeit wählt ihr selbst. Ist nichts offen, kommt auch keine Mail.</p>
-        <ul class="checks"><li>Einkaufsliste als PDF, sortiert nach Lieferant</li><li>Bestellung an den Lieferanten, schon vorformuliert</li></ul>
+        <span class="tag butter" data-en="Shortage list">Fehlliste</span>
+        <h3 data-en="What you are short of, every week. As a PDF.">Jede Woche, was fehlt. Als PDF.</h3>
+        <p class="lead" data-en="You pick the day and time. If nothing is missing, no e-mail is sent.">Tag und Uhrzeit wählt ihr selbst. Ist nichts offen, kommt auch keine Mail.</p>
+        <ul class="checks"><li data-en="A shopping list as a PDF, sorted by supplier">Einkaufsliste als PDF, sortiert nach Lieferant</li><li data-en="An order to the supplier, already drafted">Bestellung an den Lieferanten, schon vorformuliert</li></ul>
       </div>
       <div class="stagebox butter photo rv d1" data-demo="pdf">
         <img class="bg" src="img/food/lubu-surfturf.webp" alt="" loading="lazy" style="object-position:50% 50%">
@@ -550,10 +588,10 @@ footer a:hover{color:var(--text)}
 
     <div class="feat">
       <div class="rv">
-        <span class="tag sky">Zahlen</span>
-        <h3>Wisst, wann es voll wird.</h3>
-        <p class="lead">Stoßzeiten, Sitzdauer und beliebteste Tische aus eurem echten Betrieb, für euren Schichtplan.</p>
-        <ul class="checks"><li>Wie viele Leute ihr in der vollsten Stunde braucht</li><li>Welche Tische am häufigsten belegt sind</li></ul>
+        <span class="tag sky" data-en="Numbers">Zahlen</span>
+        <h3 data-en="Know when it gets busy.">Wisst, wann es voll wird.</h3>
+        <p class="lead" data-en="Peak times, time at the table and the most popular tables from your real service, for planning your shifts.">Stoßzeiten, Sitzdauer und beliebteste Tische aus eurem echten Betrieb, für euren Schichtplan.</p>
+        <ul class="checks"><li data-en="How many staff you need in the busiest hour">Wie viele Leute ihr in der vollsten Stunde braucht</li><li data-en="Which tables are occupied most often">Welche Tische am häufigsten belegt sind</li></ul>
       </div>
       <div class="stagebox sky photo rv d1" data-demo="heat">
         <img class="bg" src="img/food/lubu-ente.webp" alt="" loading="lazy" style="object-position:50% 55%">
@@ -569,45 +607,45 @@ footer a:hover{color:var(--text)}
 
 <section style="padding-top:24px">
   <div class="wrap">
-    <p class="kicker rv">Gemacht für den Service</p>
-    <h2 class="rv">Ruhig, klar, schnell.</h2>
+    <p class="kicker rv" data-en="Made for service">Gemacht für den Service</p>
+    <h2 class="rv" data-en="Calm, clear, fast.">Ruhig, klar, schnell.</h2>
     <div class="tiles">
-      <div class="tile mint wide rv"><img src="img/ill/restaurant.webp" alt="" loading="lazy" width="96" height="96"><h3>iPad am Pass, iPhone in der Schürze</h3><p>Alle Geräte zeigen denselben Stand, sofort. Am besten aufs iPad, auf dem iPhone geht alles genauso.</p></div>
-      <div class="tile peach rv d1"><img src="img/ill/pin.webp" alt="" loading="lazy" width="96" height="96"><h3>Kein Portal</h3><p>Eure Gäste buchen bei euch, nicht bei einer Plattform.</p></div>
-      <div class="tile butter rv"><img src="img/ill/dumplings.webp" alt="" loading="lazy" width="96" height="96"><h3>Karte selbst ändern</h3><p>Gerichte, Preise und Specials pflegt ihr selbst.</p></div>
-      <div class="tile lavender wide rv d1"><img src="img/ill/onigiri.webp" alt="" loading="lazy" width="96" height="96"><h3>Wenig tippen</h3><p>Große Knöpfe, klare Wörter, das Wichtige unten am Daumen.</p></div>
+      <div class="tile mint wide rv"><img src="img/ill/restaurant.webp" alt="" loading="lazy" width="96" height="96"><h3 data-en="iPad at the pass, iPhone in the apron">iPad am Pass, iPhone in der Schürze</h3><p data-en="Every device shows the same state, instantly. Best on iPad, and everything works the same on iPhone.">Alle Geräte zeigen denselben Stand, sofort. Am besten aufs iPad, auf dem iPhone geht alles genauso.</p></div>
+      <div class="tile peach rv d1"><img src="img/ill/pin.webp" alt="" loading="lazy" width="96" height="96"><h3 data-en="No portal">Kein Portal</h3><p data-en="Your guests book with you, not with a platform.">Eure Gäste buchen bei euch, nicht bei einer Plattform.</p></div>
+      <div class="tile butter rv"><img src="img/ill/dumplings.webp" alt="" loading="lazy" width="96" height="96"><h3 data-en="Edit your own menu">Karte selbst ändern</h3><p data-en="You manage dishes, prices and specials yourself.">Gerichte, Preise und Specials pflegt ihr selbst.</p></div>
+      <div class="tile lavender wide rv d1"><img src="img/ill/onigiri.webp" alt="" loading="lazy" width="96" height="96"><h3 data-en="Less typing">Wenig tippen</h3><p data-en="Big buttons, plain words, the important things right under your thumb.">Große Knöpfe, klare Wörter, das Wichtige unten am Daumen.</p></div>
     </div>
   </div>
 </section>
 
 <section id="pakete" style="background:var(--surface)">
   <div class="wrap">
-    <p class="kicker rv">Pakete</p>
-    <h2 class="rv">Klein anfangen, später erweitern.</h2>
-    <p class="lead rv">Jedes Paket enthält das vorherige.</p>
+    <p class="kicker rv" data-en="Packages">Pakete</p>
+    <h2 class="rv" data-en="Start small, grow later.">Klein anfangen, später erweitern.</h2>
+    <p class="lead rv" data-en="Each package includes the one before.">Jedes Paket enthält das vorherige.</p>
     <div class="plans">
       <div class="plan rv">
-        <div class="head"><span class="tag peach">Paket 1</span><img src="img/ill/pin.webp" alt="" loading="lazy" width="56" height="56"></div>
-        <h3>Reservierung</h3>
-        <p>Eure Reservierungen, ohne Portal.</p>
-        <ul><li>Eigener Buchungslink</li><li>Alle Reservierungen in einer Liste</li><li>Einfacher Tischplan</li><li>Bestätigungs- und Bewertungs-Mail</li></ul>
+        <div class="head"><span class="tag peach" data-en="Package 1">Paket 1</span><img src="img/ill/pin.webp" alt="" loading="lazy" width="56" height="56"></div>
+        <h3 data-en="Reservations">Reservierung</h3>
+        <p data-en="Your reservations, without a portal.">Eure Reservierungen, ohne Portal.</p>
+        <ul><li data-en="Your own booking link">Eigener Buchungslink</li><li data-en="All reservations in one list">Alle Reservierungen in einer Liste</li><li data-en="A simple floor plan">Einfacher Tischplan</li><li data-en="Confirmation and review e-mails">Bestätigungs- und Bewertungs-Mail</li></ul>
       </div>
       <div class="plan hl rv d1">
-        <div class="head"><span class="tag mint">Paket 2</span><img src="img/ill/restaurant.webp" alt="" loading="lazy" width="56" height="56"></div>
-        <h3>Tische live</h3>
-        <p>Mehr Überblick im Service.</p>
-        <ul><li>Timer an jedem Tisch</li><li>Hinweise bei wartenden Gästen und ungeräumten Tischen</li><li>Wer wird als Nächstes frei</li><li>Stoßzeiten und Personalbedarf</li></ul>
-        <p class="plus">plus alles aus Reservierung</p>
+        <div class="head"><span class="tag mint" data-en="Package 2">Paket 2</span><img src="img/ill/restaurant.webp" alt="" loading="lazy" width="56" height="56"></div>
+        <h3 data-en="Live tables">Tische live</h3>
+        <p data-en="A better overview during service.">Mehr Überblick im Service.</p>
+        <ul><li data-en="A timer on every table">Timer an jedem Tisch</li><li data-en="Alerts for waiting guests and uncleared tables">Hinweise bei wartenden Gästen und ungeräumten Tischen</li><li data-en="Which table frees up next">Wer wird als Nächstes frei</li><li data-en="Peak times and staffing needs">Stoßzeiten und Personalbedarf</li></ul>
+        <p class="plus" data-en="plus everything in Reservations">plus alles aus Reservierung</p>
       </div>
       <div class="plan rv d2">
-        <div class="head"><span class="tag lavender">Paket 3</span><img src="img/ill/dumplings.webp" alt="" loading="lazy" width="56" height="56"></div>
-        <h3>Komplett</h3>
-        <p>Alles aus einer Hand.</p>
-        <ul><li>Lager und Inventur</li><li>Lieferanten und Einkaufsliste</li><li>Fehlliste jede Woche per Mail</li><li>Karte und Specials selbst pflegen</li></ul>
-        <p class="plus">plus alles aus Tische live</p>
+        <div class="head"><span class="tag lavender" data-en="Package 3">Paket 3</span><img src="img/ill/dumplings.webp" alt="" loading="lazy" width="56" height="56"></div>
+        <h3 data-en="Complete">Komplett</h3>
+        <p data-en="Everything in one place.">Alles aus einer Hand.</p>
+        <ul><li data-en="Stock and stock counts">Lager und Inventur</li><li data-en="Suppliers and shopping list">Lieferanten und Einkaufsliste</li><li data-en="A weekly shortage list by e-mail">Fehlliste jede Woche per Mail</li><li data-en="Manage your menu and specials yourself">Karte und Specials selbst pflegen</li></ul>
+        <p class="plus" data-en="plus everything in Live tables">plus alles aus Tische live</p>
       </div>
     </div>
-    <p class="note rv">Preise besprechen wir mit euch persönlich. Pilotrestaurants in Nürnberg begleiten wir beim Start.</p>
+    <p class="note rv" data-en="We talk about prices with you in person. Pilot restaurants in Nuremberg get our support from day one.">Preise besprechen wir mit euch persönlich. Pilotrestaurants in Nürnberg begleiten wir beim Start.</p>
   </div>
 </section>
 
@@ -615,10 +653,10 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="feat flip" style="padding-top:0">
       <div class="rv">
-        <span class="tag rose">Bald für eure Gäste</span>
-        <h3>Eure Gäste wissen schneller, was sie bestellen.</h3>
-        <p class="lead">Geschmack und Allergien einmal angeben, dann zeigt Tablevo drei klare Empfehlungen aus eurer aktuellen Karte.</p>
-        <ul class="checks"><li>Was ein Gast nicht verträgt, wird nicht empfohlen, nach euren Angaben in der Karte</li><li>Empfehlungen kommen direkt aus eurer Karte</li><li>Tisch reservieren mit einem Klick</li></ul>
+        <span class="tag rose" data-en="Coming soon for your guests">Bald für eure Gäste</span>
+        <h3 data-en="Your guests know faster what to order.">Eure Gäste wissen schneller, was sie bestellen.</h3>
+        <p class="lead" data-en="Guests enter their taste and allergies once, and Tablevo shows three clear picks from your current menu.">Geschmack und Allergien einmal angeben, dann zeigt Tablevo drei klare Empfehlungen aus eurer aktuellen Karte.</p>
+        <ul class="checks"><li data-en="Nothing a guest cannot have is recommended, based on what your menu says">Was ein Gast nicht verträgt, wird nicht empfohlen, nach euren Angaben in der Karte</li><li data-en="Recommendations come straight from your menu">Empfehlungen kommen direkt aus eurer Karte</li><li data-en="Book a table with one tap">Tisch reservieren mit einem Klick</li></ul>
       </div>
       <div class="stagebox rose photo rv d1" data-demo="taste">
         <img class="bg" src="img/food/lubu-pho.webp" alt="" loading="lazy" style="object-position:50% 50%">
@@ -644,10 +682,10 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="feat" style="padding-top:0">
       <div class="rv">
-        <span class="tag butter">Speisekarte</span>
-        <h3>Eure Karte, mit euren Fotos.</h3>
-        <p class="lead">Gäste wischen durch eure Karte, ein Klick zeigt das Gericht groß. Ein Foto macht ihr mit dem iPhone, Tablevo stellt das Gericht frei.</p>
-        <ul class="checks"><li>Farben und Schrift passend zu eurem Restaurant</li><li>Auf Englisch mit einem Klick, für internationale Gäste</li><li>Allergene aus eurer Liste, sauber gekennzeichnet</li></ul>
+        <span class="tag butter" data-en="Menu">Speisekarte</span>
+        <h3 data-en="Your menu, with your photos.">Eure Karte, mit euren Fotos.</h3>
+        <p class="lead" data-en="Guests swipe through your menu, and one tap shows a dish up close. Take a photo with your iPhone and Tablevo cuts out the dish.">Gäste wischen durch eure Karte, ein Klick zeigt das Gericht groß. Ein Foto macht ihr mit dem iPhone, Tablevo stellt das Gericht frei.</p>
+        <ul class="checks"><li data-en="Colours and fonts to match your restaurant">Farben und Schrift passend zu eurem Restaurant</li><li data-en="In English with one tap, for international guests">Auf Englisch mit einem Klick, für internationale Gäste</li><li data-en="Allergens from your list, clearly marked">Allergene aus eurer Liste, sauber gekennzeichnet</li></ul>
       </div>
       <div class="rv d1">
         <div class="mosaic rv" aria-hidden="true">
@@ -658,7 +696,7 @@ footer a:hover{color:var(--text)}
           <figure class="e"><img src="img/food/lubu-maki.webp" alt="" loading="lazy" width="700" height="700"></figure>
           <figure class="f"><img src="img/food/lubu-haruki.webp" alt="" loading="lazy" width="700" height="467"></figure>
         </div>
-        <p class="credit">Echte Gerichte von LU-BU, Nürnberg, dem ersten Restaurant mit Tablevo.</p>
+        <p class="credit" data-en="Real dishes from LU-BU in Nuremberg, the first restaurant using Tablevo.">Echte Gerichte von LU-BU, Nürnberg, dem ersten Restaurant mit Tablevo.</p>
       </div>
     </div>
   </div>
@@ -668,15 +706,17 @@ footer a:hover{color:var(--text)}
   <div class="end-img" aria-hidden="true"><img src="img/food/lubu-pass-1200.webp" srcset="img/food/lubu-pass-1200.webp 1200w, img/food/lubu-pass-1600.webp 1600w" sizes="(min-width:960px) 70vw, 100vw" alt="" loading="lazy" width="1600" height="1066"></div>
   <div class="wrap">
     <img class="icon rv" src="img/apple-touch-icon.png" alt="" width="96" height="96">
-    <p class="kicker rv">Bald im App Store · für iPad und iPhone</p>
-    <h2 class="rv">Bereit für einen ruhigeren Service?</h2>
-    <p class="lead rv">Wir suchen Restaurants in Nürnberg, die Tablevo mit uns im echten Betrieb testen. Schreibt uns kurz, wir melden uns.</p>
+    <p class="kicker rv"><span class="soon-only" data-en="Coming soon to the App Store · for iPad and iPhone">Bald im App Store · für iPad und iPhone</span><span class="live-only" data-en="On the App Store · for iPad and iPhone">Im App Store · für iPad und iPhone</span></p>
+    <h2 class="rv" data-en="Ready for a calmer service?">Bereit für einen ruhigeren Service?</h2>
+    <p class="lead rv" data-en="We are looking for restaurants in Nuremberg to test Tablevo with us in real service. Drop us a line and we will get back to you.">Wir suchen Restaurants in Nürnberg, die Tablevo mit uns im echten Betrieb testen. Schreibt uns kurz, wir melden uns.</p>
     <div class="ctas rv" id="end-ctas">
-      <a class="btn" href="mailto:hello@torchtechnology.de?subject=Tablevo%20testen">Pilotrestaurant werden</a>
-      <span class="soon" aria-label="Bald im App Store">
+      <a class="btn" href="mailto:hello@torchtechnology.de?subject=Tablevo%20testen" data-en-href="mailto:hello@torchtechnology.de?subject=Trying%20Tablevo" data-en="Become a pilot restaurant">Pilotrestaurant werden</a>
+      <span class="soon soon-only" aria-label="Bald im App Store" data-en-label="Coming soon to the App Store">
         <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#D3F4E1"/><path class="hand" d="M13 13V7.5" stroke="#0D5A35" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13l3.5 2" stroke="#0D5A35" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <span><small>Bald im</small><b>App Store</b></span>
+        <span aria-hidden="true"><small data-en="Coming soon to the">Bald im</small><b>App Store</b></span>
       </span>
+      <a class="badge live-only" href="https://apps.apple.com/app/id6832227264"><img src="img/badges/app-store-de.svg" data-en-src="img/badges/app-store-en.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="156" height="52"></a>
+      <div class="qr live-only"><img src="img/qr-app-store.svg" alt="QR-Code zum App Store" data-en-alt="QR code for the App Store" width="72" height="72"><span data-en="Scan with your<br>iPad or iPhone">Mit iPad oder iPhone<br>scannen</span></div>
     </div>
   </div>
 </section>
@@ -686,20 +726,51 @@ footer a:hover{color:var(--text)}
 <footer>
   <div class="wrap">
     <span>© 2026 TORCHTECHNOLOGY LTD</span>
-    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:hello@torchtechnology.de">Kontakt</a></nav>
-    <span style="flex-basis:100%;font-size:12px">App-Ansichten nachgezeichnet, mit Beispielinhalten. Essensfotos: LU-BU, Nürnberg, mit freundlicher Genehmigung.</span>
+    <nav aria-label="Rechtliches" data-en-label="Legal"><a href="imprint.html" data-en-href="imprint.html#en" data-en="Legal notice">Impressum</a><a href="privacy.html" data-en-href="privacy.html#en" data-en="Privacy">Datenschutz</a><a href="terms.html" data-en-href="terms.html#en" data-en="Terms">Nutzungsbedingungen</a><a href="support.html" data-en-href="support.html#en">Support</a></nav>
+    <div class="lang up"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache: Deutsch" data-en-label="Language: English"><span data-en="EN">DE</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul hidden><li><a href="?lang=de" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li></ul></div>
+    <span class="fine" data-en="App views redrawn, with sample content. Food photos: LU-BU, Nuremberg, with kind permission.">App-Ansichten nachgezeichnet, mit Beispielinhalten. Essensfotos: LU-BU, Nürnberg, mit freundlicher Genehmigung.</span>
   </div>
 </footer>
 
 <div class="getbar" id="getbar" aria-hidden="true">
   <img src="img/icon-96.png" alt="" width="40" height="40">
-  <div><b>Tablevo</b>Bald im App Store</div>
-  <a class="btn" href="#kontakt" tabindex="-1">Testen</a>
+  <div><b>Tablevo</b><span class="soon-only" data-en="Coming soon to the App Store">Bald im App Store</span><span class="live-only" data-en="For iPad and iPhone">Für iPad und iPhone</span></div>
+  <a class="btn soon-only" href="#kontakt" tabindex="-1" data-en="Try it">Testen</a>
+  <a class="badge live-only" href="https://apps.apple.com/app/id6832227264" tabindex="-1"><img src="img/badges/app-store-de.svg" data-en-src="img/badges/app-store-en.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="132" height="44"></a>
 </div>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// Sprache: ?lang=de|en → letzte Wahl → Browser (Deutsch nur bei deutschem Browser, sonst Englisch).
+// Deutsch steht im HTML, Englisch in data-en (Text), data-en-label (aria-label), data-en-href, data-en-src, data-en-alt.
+// Die nachgezeichneten App-Ansichten bleiben deutsch: Die App spricht bisher nur Deutsch.
+const KEY='tablevo-lang', META={de:{t:document.title,d:$('meta[name=description]').content},
+  en:{t:'Tablevo – Reservations, floor plan and stock for restaurants',d:'Your own booking link instead of a reservation portal, live tables and stock counts without paper. For iPad and iPhone, coming soon to the App Store.'}};
+const store=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+const pick=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en'){store(q);return q}
+  let v=null;try{v=localStorage.getItem(KEY)}catch(e){}if(v==='de'||v==='en')return v;
+  return /^de\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en'};
+function setLang(l){
+  document.documentElement.lang=l;
+  $$('[data-en]').forEach(el=>{if(!('de' in el.dataset))el.dataset.de=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.de});
+  $$('[data-en-label]').forEach(el=>{if(!('deLabel' in el.dataset))el.dataset.deLabel=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enLabel:el.dataset.deLabel)});
+  $$('[data-en-href]').forEach(el=>{if(!('deHref' in el.dataset))el.dataset.deHref=el.getAttribute('href');el.setAttribute('href',l==='en'?el.dataset.enHref:el.dataset.deHref)});
+  $$('[data-en-src]').forEach(el=>{if(!('deSrc' in el.dataset))el.dataset.deSrc=el.getAttribute('src');el.setAttribute('src',l==='en'?el.dataset.enSrc:el.dataset.deSrc)});
+  $$('[data-en-alt]').forEach(el=>{if(!('deAlt' in el.dataset))el.dataset.deAlt=el.getAttribute('alt');el.setAttribute('alt',l==='en'?el.dataset.enAlt:el.dataset.deAlt)});
+  $$('.lang [data-lang]').forEach(a=>a.setAttribute('aria-current',a.dataset.lang===l?'true':'false'));
+  document.title=META[l].t;$('meta[name=description]').content=META[l].d;
+}
+setLang(pick());
+$$('.lang').forEach(box=>{const b=box.querySelector('button'),m=box.querySelector('ul');
+  const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',v)};
+  b.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
+  m.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();
+    store(a.dataset.lang);setLang(a.dataset.lang);open(false);
+    const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)});
+  document.addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false)}});
+});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const tap=async el=>{el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap');await wait(450)};
