@@ -1,5 +1,5 @@
 /* Unterseiten von tablevo.torchtechnology.de: Impressum, Datenschutz, Nutzung, Support, Konto löschen, 404.
-   Aufbau wie die Rechtsseiten von SlopeTrack (Kopf mit Seiten-Navigation, Deutsch oben, Englisch darunter),
+   Aufbau wie die Rechtsseiten von PowderTrack (Kopf mit Seiten-Navigation, Deutsch oben, Englisch darunter),
    Farben und Schrift wie die Tablevo-Startseite (dunkel, Plus Jakarta Sans für Überschriften, Mint als einziger Akzent).
    Mobile first: Grundregeln = Handy ab 320 px, größer über min-width. */
 @font-face{font-family:"Jakarta";font-weight:200 800;font-display:swap;src:url(../fonts/PlusJakartaSans.woff2) format("woff2")}
